@@ -54,6 +54,7 @@ static const struct bt_name_type bt_name_type[] = {
     {"Hyperkin Pad", BT_SW, BT_SW_HYPERKIN_ADMIRAL, 0},
     {"OUYA Game Controller", BT_HID_GENERIC, BT_SUBTYPE_DEFAULT, BIT(BT_QUIRK_OUYA)},
     {"DeviceName", BT_SW2, BT_SUBTYPE_DEFAULT, 0},
+    {"SInput Gamepad", BT_SINPUT, BT_SUBTYPE_DEFAULT, 0},
 #endif
 };
 
@@ -64,6 +65,7 @@ static const bt_hid_init_t bt_hid_init_list[BT_TYPE_MAX] = {
     bt_hid_ps_init, /* BT_PS */
     bt_hid_sw_init, /* BT_SW */
     bt_hid_sw2_init, /* BT_SW2 */
+    bt_hid_generic_init, /* BT_SINPUT */
 };
 
 static const bt_hid_hdlr_t bt_hid_hdlr_list[BT_TYPE_MAX] = {
@@ -73,6 +75,7 @@ static const bt_hid_hdlr_t bt_hid_hdlr_list[BT_TYPE_MAX] = {
     bt_hid_ps_hdlr, /* BT_PS */
     bt_hid_sw_hdlr, /* BT_SW */
     NULL, /* BT_SW2 */
+    bt_hid_generic_hdlr, /* BT_SINPUT */
 };
 
 static const bt_hid_cmd_t bt_hid_feedback_list[BT_TYPE_MAX] = {
@@ -82,6 +85,7 @@ static const bt_hid_cmd_t bt_hid_feedback_list[BT_TYPE_MAX] = {
     bt_hid_cmd_ps_set_conf, /* BT_PS */
     bt_hid_cmd_sw_set_conf, /* BT_SW */
     bt_hid_cmd_sw2_out, /* BT_SW2 */
+    bt_hid_cmd_generic_rumble, /* BT_SINPUT */
 };
 
 void bt_hid_set_type_flags_from_name(struct bt_dev *device, const char* name) {

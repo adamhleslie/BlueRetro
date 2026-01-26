@@ -19,6 +19,7 @@ static to_generic_t to_generic_func[BT_TYPE_MAX] = {
     ps_to_generic, /* BT_PS */
     sw_to_generic, /* BT_SW */
     sw2_to_generic, /* BT_SW2 */
+    hid_to_generic, /* BT_SINPUT */
 };
 
 static fb_from_generic_t fb_from_generic_func[BT_TYPE_MAX] = {
@@ -28,6 +29,7 @@ static fb_from_generic_t fb_from_generic_func[BT_TYPE_MAX] = {
     ps_fb_from_generic, /* BT_PS */
     sw_fb_from_generic, /* BT_SW */
     sw2_fb_from_generic, /* BT_SW2 */
+    hid_fb_from_generic, /* BT_SINPUT */
 };
 
 int32_t wireless_to_generic(struct bt_data *bt_data, struct wireless_ctrl *ctrl_data) {
